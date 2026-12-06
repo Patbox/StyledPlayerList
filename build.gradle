@@ -1,5 +1,5 @@
 plugins {
-	id 'net.fabricmc.fabric-loom' version '1.15.+'
+	id 'net.fabricmc.fabric-loom' version '1.19.+'
 	id 'maven-publish'
 	id "me.modmuss50.mod-publish-plugin" version "2.2.0"
 
@@ -30,10 +30,9 @@ dependencies {
 	compileOnly("net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}")
 	localRuntime("net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}")
 
-	implementation include("eu.pb4:predicate-api:0.10.0+26.3")
-	implementation include("eu.pb4:placeholder-api:3.2.0+26.3")
-	implementation include("eu.pb4:player-data-api:0.11.0+26.2")
-	implementation "me.lucko:fabric-permissions-api:0.7.0"
+	implementation include("eu.pb4:predicate-api:0.11.0+26.4")
+	implementation include("eu.pb4:placeholder-api:3.3.0+26.4")
+	implementation include("eu.pb4:player-data-api:0.12.0+26.4")
 
 	compileOnly "carpet:fabric-carpet:${project.carpet_core_version}"
 

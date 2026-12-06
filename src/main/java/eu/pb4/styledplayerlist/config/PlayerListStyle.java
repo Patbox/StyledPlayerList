@@ -10,6 +10,7 @@ import eu.pb4.styledplayerlist.config.data.StyleData;
 import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionLevel;
@@ -43,6 +44,17 @@ public class PlayerListStyle {
 
     public boolean hasPermission(CommandSourceStack source) {
         return this.require.test(PredicateContext.of(source)).success();
+    }
+
+    public boolean hasPermission(SuggestionContext source) {
+        PredicateContext predicateContext;
+        if (source.entity() != null) {
+            predicateContext = PredicateContext.of(source.entity());
+        } else {
+            predicateContext = PredicateContext.of(source.server());
+        }
+
+        return this.require.test(predicateContext).success();
     }
 
     public Component getHeader(ServerPlaceholderContext context, int tick) {

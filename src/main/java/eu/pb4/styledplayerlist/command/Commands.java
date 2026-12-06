@@ -1,9 +1,8 @@
 package eu.pb4.styledplayerlist.command;
 
-
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.context.SuggestionContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import eu.pb4.styledplayerlist.FabricPermissionBridge;
 import eu.pb4.styledplayerlist.GenericModInfo;
@@ -14,6 +13,8 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.StringArgument;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.PermissionLevel;
@@ -65,7 +66,7 @@ public class Commands {
     }
 
     private static int reloadConfig(CommandContext<CommandSourceStack> context) {
-        if (ConfigManager.loadConfig(context.getSource().registryAccess())) {
+        if (ConfigManager.loadConfig(context.getSource().holderLookups())) {
             context.getSource().sendSuccess(() -> Component.literal("Reloaded config!"), false);
         } else {
             context.getSource().sendFailure(Component.literal("Error accrued while reloading config!").withStyle(ChatFormatting.RED));
@@ -141,8 +142,8 @@ public class Commands {
     }
 
     public static RequiredArgumentBuilder<CommandSourceStack, String> switchArgument(String name) {
-        return net.minecraft.commands.Commands.argument(name, StringArgumentType.word())
-                .suggests((ctx, builder) -> {
+        return net.minecraft.commands.Commands.argument(name, StringArgument.word())
+                .suggests(SuggestionProviders.serverOnly((server, ctx, builder) -> {
                     String remaining = builder.getRemaining().toLowerCase(Locale.ROOT);
 
                     for (PlayerListStyle style : ConfigManager.getStyles()) {
@@ -152,7 +153,7 @@ public class Commands {
                     }
 
                     return builder.buildFuture();
-                });
+                }));
     }
 
 
